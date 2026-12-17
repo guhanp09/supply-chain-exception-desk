@@ -1,0 +1,19 @@
+{
+  "scope": "Synthetic procurement exception shadow pilot",
+  "snapshot": "2026-12-17",
+  "source_owner": "Supply Operations",
+  "minimum_coverage": 0.95,
+  "expected_cases": [
+    {"id": "PO-104", "critical": true, "shortage": 34, "owner": "Quality"},
+    {"id": "PO-119", "critical": true, "shortage": 8, "owner": "Procurement"},
+    {"id": "PO-133", "critical": false, "shortage": 0, "owner": "Planning"},
+    {"id": "PO-141", "critical": true, "shortage": 7, "owner": "Procurement"},
+    {"id": "PO-162", "critical": false, "shortage": 9, "owner": "Quality"},
+    {"id": "PO-170", "critical": false, "shortage": 8, "owner": "Planning"},
+    {"id": "PO-176", "critical": false, "shortage": 1, "owner": "Planning"},
+    {"id": "PO-188", "critical": true, "shortage": 14, "owner": "Planning"},
+    {"id": "PO-191", "critical": false, "shortage": 10, "owner": "Planning"},
+    {"id": "PO-205", "critical": false, "shortage": 4, "owner": "Procurement"},
+    {"id": "PO-216", "critical": true, "shortage": 6, "owner": "Supply Operations"}
+  ]
+}

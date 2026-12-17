@@ -31,6 +31,31 @@ jobs:
       - run: python -m scripts.evaluate --output /tmp/verified-replay.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: python -m scripts.build_site
+      - name: Verify packaged read-only service
+        run: |
+          docker build --tag exception-desk:ci .
+          docker run --detach --name exception-desk-ci --publish 127.0.0.1:8808:8080 exception-desk:ci
+          trap 'docker rm -f exception-desk-ci >/dev/null' EXIT
+          curl --silent --show-error --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8808/api/bootstrap >/dev/null
+          python - <<'PY'
+          from json import load
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          origin = 'http://127.0.0.1:8808'
+          with urlopen(origin + '/api/pilot-readout', timeout=8) as response:
+              report = load(response)
+          assert report['decision'] == 'Hold rollout'
+          assert report['missing'][0]['id'] == 'PO-216'
+          with urlopen(origin + '/pilot-readout.html', timeout=8) as response:
+              assert 'Hold rollout' in response.read().decode()
+          try:
+              urlopen(Request(origin + '/api/cases/PO-104/analyse', method='POST'), timeout=8)
+          except HTTPError as error:
+              assert error.code == 403
+          else:
+              raise AssertionError('Public inference should be disabled')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

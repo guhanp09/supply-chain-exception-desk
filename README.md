@@ -6,6 +6,12 @@ An AngularJS and Python application that reviews material shortages against buil
 
 ![A gasket shortage in the exception desk](docs/preview.png)
 
+## Review the rollout decision
+
+The [pilot decision brief](https://guhanp09.github.io/supply-chain-exception-desk/pilot-readout.html) reconciles the queue against an independently authored synthetic audit register. It captured all ten available rows and surfaced one missing critical case in the 11-case register. The release decision is **hold** because critical coverage is four of five. The brief names the upstream owner and recheck date, alongside five real policy checks executed on an isolated review ledger.
+
+The same scorecard is available from the read-only container at **GET /api/pilot-readout**. [Pilot audit fixture](data/pilot-audit.json) · [Scope and acceptance gates](docs/rollout.md)
+
 ## Review the gasket shortage
 
 Open **PO-104**. Four condenser variants need 36 kits. Two are usable and the inbound order misses the build date. A qualified spare lot recovers 12 kits for ₹480 and leaves 22 uncovered. Expediting an unaffected order recovers zero. Quality owns review of the spare lot. The executive brief keeps the residual risk visible.

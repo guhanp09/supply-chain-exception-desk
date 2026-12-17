@@ -45,6 +45,10 @@ def create_app(site=SITE, ledger_path=None, readonly=False, model_factory=provid
             "cases": cases, "digest": digest(cases, states),
         }
 
+    @app.get("/api/pilot-readout")
+    def readout():
+        return json.loads((site / "pilot-readout.json").read_text(encoding="utf-8"))
+
     @app.post("/api/cases/{case_id}/analyse")
     def run_analysis(case_id: str):
         if readonly:

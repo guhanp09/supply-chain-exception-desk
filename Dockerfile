@@ -9,7 +9,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --from=web /build/node_modules/angular ./node_modules/angular
 COPY web ./web
-COPY scripts/build_site.py ./scripts/build_site.py
+COPY scripts/build_site.py scripts/pilot_report.py ./scripts/
 COPY supplyops ./supplyops
 COPY data ./data
 COPY output/replay.json ./output/replay.json
