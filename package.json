@@ -1,0 +1,9 @@
+{
+  "name": "supply-chain-exception-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AngularJS review interface for a synthetic supply-chain exception workflow",
+  "dependencies": {
+    "angular": "1.8.3"
+  }
+}

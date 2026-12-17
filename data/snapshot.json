@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-12-17",
+  "revision": "dec17-planning-snapshot",
+  "cases": [
+    {
+      "id": "PO-104", "title": "Gasket shortage blocks four builds", "component": "Gasket and fastener kit", "product": "Condenser variants", "site": "Chennai", "supplier": "SealWorks", "need_by": "2026-12-19", "requested": 36, "stock": 2, "reserved": 0, "held": 0, "inbound": 34, "eta": "2026-12-27", "feed": "confirmed", "margin": 131400, "budget": 6000, "note": "Shared stock feeds four product variants. Qualification checks are recorded for spare inventory.",
+      "options": [
+        {"id": "qualified_spares", "label": "Release qualified spare kits", "units": 12, "arrival": "2026-12-18", "cost": 480, "qualified": true, "owner": "Quality"},
+        {"id": "expedite_existing", "label": "Expedite unaffected purchase orders", "units": 0, "arrival": "2026-12-19", "cost": 2500, "qualified": true, "owner": "Procurement"}
+      ]
+    },
+    {
+      "id": "PO-119", "title": "12 V fan offered for a 24 V mate", "component": "24 V fan assembly", "product": "Condenser B", "site": "Bengaluru", "supplier": "AirDrive", "need_by": "2026-12-18", "requested": 16, "stock": 8, "reserved": 0, "held": 0, "inbound": 8, "eta": "2026-12-21", "feed": "confirmed", "margin": 42000, "budget": 2500, "note": "Electrical requirements rule out the proposed 12 V substitute.",
+      "options": [
+        {"id": "voltage_mismatch", "label": "Use 12 V substitute", "units": 8, "arrival": "2026-12-18", "cost": 600, "qualified": false, "owner": "Quality"},
+        {"id": "approved_expedite", "label": "Move qualified units from buffer stock", "units": 8, "arrival": "2026-12-18", "cost": 1550, "qualified": true, "owner": "Procurement"}
+      ]
+    },
+    {
+      "id": "PO-133", "title": "Receipt is split across two shifts", "component": "HX bracket", "product": "Heat exchanger module", "site": "Hyderabad", "supplier": "FrameLine", "need_by": "2026-12-20", "requested": 24, "stock": 15, "reserved": 3, "held": 0, "inbound": 12, "eta": "2026-12-19", "feed": "confirmed", "margin": 18000, "budget": 3500, "note": "Both expected receipts are on the same validated purchase order.",
+      "options": []
+    },
+    {
+      "id": "PO-141", "title": "Supplier ETA is missing", "component": "Return bend connector", "product": "Cooling module", "site": "Chennai", "supplier": "TubeForge", "need_by": "2026-12-18", "requested": 22, "stock": 17, "reserved": 2, "held": 0, "inbound": 10, "eta": null, "feed": "missing", "margin": 36000, "budget": 4000, "note": "The last supplier feed lacks a confirmed arrival date.",
+      "options": [
+        {"id": "reserve_spares", "label": "Reserve qualified buffer stock", "units": 8, "arrival": "2026-12-18", "cost": 1100, "qualified": true, "owner": "Planning"}
+      ]
+    },
+    {
+      "id": "PO-162", "title": "Incoming batch is on quality hold", "component": "Pressure coupler", "product": "Rack cooling assembly", "site": "Bengaluru", "supplier": "AlloyField", "need_by": "2026-12-20", "requested": 15, "stock": 18, "reserved": 0, "held": 12, "inbound": 0, "eta": null, "feed": "confirmed", "margin": 52000, "budget": 6500, "note": "Blocked material appears in physical inventory. Quality disposition remains open.",
+      "options": [
+        {"id": "qualified_replacement", "label": "Release a qualified replacement lot", "units": 9, "arrival": "2026-12-19", "cost": 2750, "qualified": true, "owner": "Quality"}
+      ]
+    },
+    {
+      "id": "PO-170", "title": "Recovery quote exceeds buyer authority", "component": "Insulation sleeve", "product": "Line B", "site": "Pune", "supplier": "InsuCore", "need_by": "2026-12-21", "requested": 20, "stock": 12, "reserved": 0, "held": 0, "inbound": 0, "eta": null, "feed": "confirmed", "margin": 29100, "budget": 3000, "note": "The quoted courier cost exceeds the case's delegated limit.",
+      "options": [
+        {"id": "high_cost_courier", "label": "Book dedicated courier", "units": 8, "arrival": "2026-12-20", "cost": 5300, "qualified": true, "owner": "Finance"}
+      ]
+    },
+    {
+      "id": "PO-176", "title": "Earlier order uses the shared flange stock", "component": "Mounting flange", "product": "Line A", "site": "Pune", "supplier": "FrameLine", "need_by": "2026-12-23", "requested": 14, "stock": 22, "reserved": 14, "held": 0, "inbound": 5, "eta": "2026-12-22", "feed": "confirmed", "margin": 8300, "budget": 1800, "note": "Existing reservations take precedence over this case.",
+      "options": [
+        {"id": "reserved_transfer", "label": "Transfer one unreserved unit", "units": 1, "arrival": "2026-12-22", "cost": 200, "qualified": true, "owner": "Planning"}
+      ]
+    },
+    {
+      "id": "PO-188", "title": "Past-due build awaits revised schedule", "component": "Control harness", "product": "Rack controller", "site": "Bengaluru", "supplier": "SignalWire", "need_by": "2026-12-16", "requested": 40, "stock": 26, "reserved": 0, "held": 0, "inbound": 14, "eta": "2026-12-19", "feed": "confirmed", "margin": 74400, "budget": 10000, "note": "Resequence after the manufacturing owner confirms the revised date.",
+      "options": [
+        {"id": "after_due", "label": "Receive remaining harnesses tomorrow", "units": 14, "arrival": "2026-12-18", "cost": 0, "qualified": true, "owner": "Planning"}
+      ]
+    },
+    {
+      "id": "PO-191", "title": "Two qualified routes meet the commitment", "component": "Heat sink plate", "product": "Power shelf", "site": "Hyderabad", "supplier": "AlloyField", "need_by": "2026-12-24", "requested": 32, "stock": 22, "reserved": 0, "held": 0, "inbound": 10, "eta": "2026-12-26", "feed": "confirmed", "margin": 58000, "budget": 3500, "note": "Both routes cover the gap. Ground transfer costs less and meets the due date.",
+      "options": [
+        {"id": "air_transfer", "label": "Transfer by air", "units": 10, "arrival": "2026-12-21", "cost": 2900, "qualified": true, "owner": "Planning"},
+        {"id": "ground_transfer", "label": "Transfer by ground", "units": 10, "arrival": "2026-12-23", "cost": 1250, "qualified": true, "owner": "Planning"}
+      ]
+    },
+    {
+      "id": "PO-205", "title": "Unconfirmed receipt cannot close the gap", "component": "Blind-mate fitting", "product": "Rack manifold", "site": "Chennai", "supplier": "SealWorks", "need_by": "2026-12-23", "requested": 10, "stock": 6, "reserved": 0, "held": 0, "inbound": 4, "eta": "2026-12-22", "feed": "unconfirmed", "margin": 16000, "budget": 2500, "note": "The date is a supplier estimate awaiting acknowledgement.",
+      "options": []
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" ng-app="supplyOps" ng-csp>
+<head>
+  <meta charset="utf-8">
+  <meta name="app-mode" content="replay">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="Review supply exceptions against build commitments, compare qualified mitigation and inspect the evidence behind each decision.">
+  <title>Supply chain exception desk</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="angular.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body ng-controller="ReviewController as vm" ng-cloak>
+<header class="top">
+  <div class="wrap caption">
+    <span>Supply operations</span>
+    <a href="https://github.com/guhanp09/supply-chain-exception-desk#readme">Source and methods ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="overview">
+    <div>
+      <h1>Supply chain exception desk</h1>
+      <p>Find the shortages that threaten a build. Compare qualified responses and see who owns the next decision.</p>
+    </div>
+    <div class="scope" ng-if="vm.cases.length">
+      <span>{{vm.mode === 'local' ? 'Local simulation' : 'Synthetic replay'}}</span>
+      <time datetime="{{vm.cases[0].as_of}}">{{vm.cases[0].as_of | date:"d MMM y":"UTC"}}</time>
+    </div>
+  </div>
+  <p role="alert" class="error" ng-if="vm.error">{{vm.error}}</p>
+  <p ng-if="vm.loading">Loading the planning snapshot…</p>
+  <section class="metrics" ng-if="vm.summary" aria-label="Planning snapshot">
+    <div><span>Critical cases</span><strong>{{vm.summary.critical}}</strong><small>Need date within two days or overdue</small></div>
+    <div><span>Units uncovered</span><strong>{{vm.summary.uncovered}}</strong><small>After reservations, holds and confirmed receipts</small></div>
+    <div><span>Recovery pending approval</span><strong>{{vm.summary.pending_recovery}}</strong><small>Qualified units available under the policy</small></div>
+    <div><span>Recovery approved</span><strong>{{vm.summary.approved_recovery}}</strong><small>Units approved in this simulation</small></div>
+  </section>
+  <div class="panels" ng-if="vm.current">
+    <section class="queue" aria-label="Exception queue">
+      <div class="section-head">
+        <h2>Exception queue</h2>
+        <label>
+          <span class="sr-only">Filter by status</span>
+          <select ng-model="vm.filter" ng-change="vm.applyFilter()" aria-label="Filter by status">
+            <option value="">All cases</option>
+            <option value="Critical">Critical</option>
+            <option value="Watch">Watch</option>
+            <option value="Covered">Covered</option>
+          </select>
+        </label>
+      </div>
+      <ul class="queue-items">
+        <li ng-repeat="c in vm.visible track by c.id">
+          <button ng-click="vm.select(c)" ng-class="{'active': vm.current.id === c.id}" ng-attr-aria-current="{{vm.current.id === c.id ? 'true' : 'false'}}">
+            <span class="queue-meta">{{c.id}} <span ng-class="c.severity | lowercase">{{c.severity}}</span></span>
+            <strong>{{c.title}}</strong>
+            <span class="queue-meta">{{c.site}} <span>{{c.gap}} units uncovered</span></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+    <section class="detail" aria-label="Case details">
+      <div class="case-title">
+        <p>{{vm.current.id}} · {{vm.current.supplier}} · {{vm.current.site}}</p>
+        <h2>{{vm.current.title}}</h2>
+        <div class="case-meta">
+          <span>{{vm.current.component}}</span>
+          <span>Need by {{vm.current.need_by | date:"d MMM":"UTC"}}</span>
+        </div>
+      </div>
+      <div class="tabs" aria-label="Case views">
+        <button type="button" ng-repeat="tab in vm.tabs" ng-click="vm.tab = tab" ng-class="{'active': vm.tab === tab}" ng-attr-aria-pressed="{{vm.tab === tab}}">{{tab}}</button>
+      </div>
+      <div ng-if="vm.tab === 'Decision'" class="tab-body">
+        <p class="case-note">{{vm.current.note}}</p>
+        <div class="calculation" aria-label="Stock and coverage calculation">
+          <div><small>Required</small><strong>{{vm.current.requested}}</strong></div>
+          <div><small>Usable</small><strong>{{vm.current.available}}</strong></div>
+          <div><small>Inbound in time</small><strong>{{vm.current.counted}}</strong></div>
+          <div><small>Shortfall</small><strong>{{vm.current.gap}}</strong></div>
+        </div>
+        <div class="recommendation">
+          <p class="label">Proposed decision</p>
+          <h3>{{vm.current.label}}</h3>
+          <p>{{vm.current.recoverable}} can be recovered · {{vm.current.remaining}} remain uncovered · ₹{{vm.current.cost | number}}</p>
+          <p><strong>{{vm.current.owner}}</strong> owns review by {{vm.current.sla_due | date:"d MMM":"UTC"}}.</p>
+        </div>
+        <h3 ng-if="vm.current.options.length">Mitigation options</h3>
+        <div class="option" ng-repeat="option in vm.current.options track by option.id">
+          <div><strong>{{option.label}}</strong><small>{{option.units}} units · ₹{{option.cost | number}} · {{option.arrival | date:"d MMM":"UTC"}}</small></div>
+          <span ng-if="option.eligible" class="covered">Eligible</span>
+          <span ng-if="!option.eligible" class="critical">{{option.reasons.join(', ')}}</span>
+        </div>
+        <div class="submission" ng-if="vm.mode === 'local'">
+          <h3>Record a human decision</h3>
+          <p ng-if="vm.state">{{vm.state.actor}} previously {{vm.state.state}} revision {{vm.state.version}}.</p>
+          <form ng-submit="vm.decide('approved')">
+            <label>Simulated reviewer
+              <select ng-model="vm.actor" ng-options="role for role in vm.roles" required></select>
+            </label>
+            <label>Decision reason
+              <textarea ng-model="vm.reason" maxlength="600" rows="2" required></textarea>
+            </label>
+            <div class="buttons">
+              <button class="primary" type="submit" ng-disabled="vm.saving || !vm.current.can_approve">Approve mitigation</button>
+              <button type="button" ng-click="vm.decide('held')" ng-disabled="vm.saving || !vm.reason">Record hold</button>
+            </div>
+          </form>
+          <p role="status" ng-if="vm.notice">{{vm.notice}}</p>
+        </div>
+      </div>
+      <div ng-if="vm.tab === 'Evidence'" class="tab-body">
+        <h3>Planning record {{vm.current.revision}}</h3>
+        <dl>
+          <div ng-repeat="(name, fact) in vm.current.facts">
+            <dt>{{name}}</dt><dd>{{fact}}</dd>
+          </div>
+        </dl>
+      </div>
+      <div ng-if="vm.tab === 'Agent review'" class="tab-body">
+        <div class="section-head">
+          <h3>{{vm.mode === 'local' ? 'Agent review' : 'Recorded agent trace'}}</h3>
+          <button ng-if="vm.mode === 'local'" class="primary" ng-click="vm.analyse()" ng-disabled="vm.analyzing">{{vm.analyzing ? 'Checking evidence…' : 'Run agent'}}</button>
+        </div>
+        <p ng-if="!vm.trace">Select Run agent to retrieve evidence for this case.</p>
+        <div ng-if="vm.trace">
+          <p>{{vm.trace.model}} · {{vm.trace.status === 'accepted' ? 'Evidence reference passed' : 'Manual review required'}}</p>
+          <ul class="trace">
+            <li ng-repeat="step in vm.trace.trace">
+              <span ng-if="step.tool">Read {{step.tool.split('_').join(' ')}} · {{step.returned.join(', ')}}</span>
+              <span ng-if="step.decision">Policy decision confirmed · {{step.evidence}}</span>
+            </li>
+          </ul>
+          <dl>
+            <div ng-repeat="key in vm.trace.evidence track by key">
+              <dt>{{key}}</dt><dd>{{vm.current.facts[key]}}</dd>
+            </div>
+          </dl>
+          <p class="muted">The agent reads evidence and cites a planning fact. The case owner records the decision.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="brief" ng-if="vm.summary" aria-label="Executive brief">
+    <div class="section-head">
+      <div><h2>Executive brief</h2><p>Critical risks, owners and decisions required</p></div>
+      <button type="button" ng-click="vm.download()">Download brief</button>
+    </div>
+    <ul>
+      <li ng-repeat="item in vm.summary.attention track by item.id">
+        <div><strong>{{item.title}}</strong><small>{{item.decision}}</small></div>
+        <span><strong>{{item.owner}}</strong><small>{{item.due | date:"d MMM":"UTC"}}</small></span>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap footer">Independent work sample using synthetic purchasing and inventory data.</footer>
+</body>
+</html>

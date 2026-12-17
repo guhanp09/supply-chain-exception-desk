@@ -1,0 +1,890 @@
+{
+  "cases": [
+    {
+      "id": "PO-188",
+      "title": "Past-due build awaits revised schedule",
+      "component": "Control harness",
+      "product": "Rack controller",
+      "site": "Bengaluru",
+      "supplier": "SignalWire",
+      "need_by": "2026-12-16",
+      "requested": 40,
+      "stock": 26,
+      "reserved": 0,
+      "held": 0,
+      "inbound": 14,
+      "eta": "2026-12-19",
+      "feed": "confirmed",
+      "margin": 74400,
+      "budget": 10000,
+      "note": "Resequence after the manufacturing owner confirms the revised date.",
+      "options": [
+        {
+          "id": "after_due",
+          "label": "Receive remaining harnesses tomorrow",
+          "units": 14,
+          "arrival": "2026-12-18",
+          "cost": 0,
+          "qualified": true,
+          "owner": "Planning",
+          "eligible": false,
+          "reasons": [
+            "Arrives after the need date"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "b8d2e8d18af0a73b",
+      "days_left": -1,
+      "available": 26,
+      "counted": 0,
+      "gap": 14,
+      "severity": "Critical",
+      "action": "escalate",
+      "label": "Escalate the unmet commitment",
+      "owner": "Planning",
+      "recoverable": 0,
+      "remaining": 14,
+      "cost": 0,
+      "sla_due": "2026-12-17",
+      "facts": {
+        "demand": "40 units needed by 2026-12-16.",
+        "available": "26 usable units after 0 reserved and 0 held units.",
+        "arrival": "0 inbound units counted before need date. Feed confirmed, ETA 2026-12-19.",
+        "gap": "14 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 10,000. Proposed action owner Planning.",
+        "mitigation": "Escalate the unmet commitment. 0 recoverable units and 14 still uncovered.",
+        "qualification": "Receive remaining harnesses tomorrow — Arrives after the need date."
+      },
+      "can_approve": false
+    },
+    {
+      "id": "PO-119",
+      "title": "12 V fan offered for a 24 V mate",
+      "component": "24 V fan assembly",
+      "product": "Condenser B",
+      "site": "Bengaluru",
+      "supplier": "AirDrive",
+      "need_by": "2026-12-18",
+      "requested": 16,
+      "stock": 8,
+      "reserved": 0,
+      "held": 0,
+      "inbound": 8,
+      "eta": "2026-12-21",
+      "feed": "confirmed",
+      "margin": 42000,
+      "budget": 2500,
+      "note": "Electrical requirements rule out the proposed 12 V substitute.",
+      "options": [
+        {
+          "id": "voltage_mismatch",
+          "label": "Use 12 V substitute",
+          "units": 8,
+          "arrival": "2026-12-18",
+          "cost": 600,
+          "qualified": false,
+          "owner": "Quality",
+          "eligible": false,
+          "reasons": [
+            "Qualification failed"
+          ]
+        },
+        {
+          "id": "approved_expedite",
+          "label": "Move qualified units from buffer stock",
+          "units": 8,
+          "arrival": "2026-12-18",
+          "cost": 1550,
+          "qualified": true,
+          "owner": "Procurement",
+          "eligible": true,
+          "reasons": []
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "1a4a1108f7fc05a3",
+      "days_left": 1,
+      "available": 8,
+      "counted": 0,
+      "gap": 8,
+      "severity": "Critical",
+      "action": "approved_expedite",
+      "label": "Move qualified units from buffer stock",
+      "owner": "Procurement",
+      "recoverable": 8,
+      "remaining": 0,
+      "cost": 1550,
+      "sla_due": "2026-12-17",
+      "facts": {
+        "demand": "16 units needed by 2026-12-18.",
+        "available": "8 usable units after 0 reserved and 0 held units.",
+        "arrival": "0 inbound units counted before need date. Feed confirmed, ETA 2026-12-21.",
+        "gap": "8 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 2,500. Proposed action owner Procurement.",
+        "mitigation": "Move qualified units from buffer stock. 8 recoverable units and 0 still uncovered.",
+        "qualification": "Use 12 V substitute — Qualification failed. Move qualified units from buffer stock — allowed."
+      },
+      "can_approve": true
+    },
+    {
+      "id": "PO-141",
+      "title": "Supplier ETA is missing",
+      "component": "Return bend connector",
+      "product": "Cooling module",
+      "site": "Chennai",
+      "supplier": "TubeForge",
+      "need_by": "2026-12-18",
+      "requested": 22,
+      "stock": 17,
+      "reserved": 2,
+      "held": 0,
+      "inbound": 10,
+      "eta": null,
+      "feed": "missing",
+      "margin": 36000,
+      "budget": 4000,
+      "note": "The last supplier feed lacks a confirmed arrival date.",
+      "options": [
+        {
+          "id": "reserve_spares",
+          "label": "Reserve qualified buffer stock",
+          "units": 8,
+          "arrival": "2026-12-18",
+          "cost": 1100,
+          "qualified": true,
+          "owner": "Planning",
+          "eligible": true,
+          "reasons": []
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "a3020ee7dc1f9431",
+      "days_left": 1,
+      "available": 15,
+      "counted": 0,
+      "gap": 7,
+      "severity": "Critical",
+      "action": "verify_feed",
+      "label": "Confirm the supplier commitment",
+      "owner": "Procurement",
+      "recoverable": 0,
+      "remaining": 7,
+      "cost": 0,
+      "sla_due": "2026-12-17",
+      "facts": {
+        "demand": "22 units needed by 2026-12-18.",
+        "available": "15 usable units after 2 reserved and 0 held units.",
+        "arrival": "0 inbound units counted before need date. Feed missing, ETA unconfirmed.",
+        "gap": "7 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 4,000. Proposed action owner Procurement.",
+        "mitigation": "Confirm the supplier commitment. 0 recoverable units and 7 still uncovered.",
+        "qualification": "Reserve qualified buffer stock — allowed."
+      },
+      "can_approve": false
+    },
+    {
+      "id": "PO-104",
+      "title": "Gasket shortage blocks four builds",
+      "component": "Gasket and fastener kit",
+      "product": "Condenser variants",
+      "site": "Chennai",
+      "supplier": "SealWorks",
+      "need_by": "2026-12-19",
+      "requested": 36,
+      "stock": 2,
+      "reserved": 0,
+      "held": 0,
+      "inbound": 34,
+      "eta": "2026-12-27",
+      "feed": "confirmed",
+      "margin": 131400,
+      "budget": 6000,
+      "note": "Shared stock feeds four product variants. Qualification checks are recorded for spare inventory.",
+      "options": [
+        {
+          "id": "qualified_spares",
+          "label": "Release qualified spare kits",
+          "units": 12,
+          "arrival": "2026-12-18",
+          "cost": 480,
+          "qualified": true,
+          "owner": "Quality",
+          "eligible": true,
+          "reasons": []
+        },
+        {
+          "id": "expedite_existing",
+          "label": "Expedite unaffected purchase orders",
+          "units": 0,
+          "arrival": "2026-12-19",
+          "cost": 2500,
+          "qualified": true,
+          "owner": "Procurement",
+          "eligible": false,
+          "reasons": [
+            "Recovers zero units"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "edfb79a69474e956",
+      "days_left": 2,
+      "available": 2,
+      "counted": 0,
+      "gap": 34,
+      "severity": "Critical",
+      "action": "qualified_spares",
+      "label": "Release qualified spare kits",
+      "owner": "Quality",
+      "recoverable": 12,
+      "remaining": 22,
+      "cost": 480,
+      "sla_due": "2026-12-17",
+      "facts": {
+        "demand": "36 units needed by 2026-12-19.",
+        "available": "2 usable units after 0 reserved and 0 held units.",
+        "arrival": "0 inbound units counted before need date. Feed confirmed, ETA 2026-12-27.",
+        "gap": "34 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 6,000. Proposed action owner Quality.",
+        "mitigation": "Release qualified spare kits. 12 recoverable units and 22 still uncovered.",
+        "qualification": "Release qualified spare kits — allowed. Expedite unaffected purchase orders — Recovers zero units."
+      },
+      "can_approve": true
+    },
+    {
+      "id": "PO-162",
+      "title": "Incoming batch is on quality hold",
+      "component": "Pressure coupler",
+      "product": "Rack cooling assembly",
+      "site": "Bengaluru",
+      "supplier": "AlloyField",
+      "need_by": "2026-12-20",
+      "requested": 15,
+      "stock": 18,
+      "reserved": 0,
+      "held": 12,
+      "inbound": 0,
+      "eta": null,
+      "feed": "confirmed",
+      "margin": 52000,
+      "budget": 6500,
+      "note": "Blocked material appears in physical inventory. Quality disposition remains open.",
+      "options": [
+        {
+          "id": "qualified_replacement",
+          "label": "Release a qualified replacement lot",
+          "units": 9,
+          "arrival": "2026-12-19",
+          "cost": 2750,
+          "qualified": true,
+          "owner": "Quality",
+          "eligible": true,
+          "reasons": []
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "e389ed1f5715759e",
+      "days_left": 3,
+      "available": 6,
+      "counted": 0,
+      "gap": 9,
+      "severity": "Watch",
+      "action": "qualified_replacement",
+      "label": "Release a qualified replacement lot",
+      "owner": "Quality",
+      "recoverable": 9,
+      "remaining": 0,
+      "cost": 2750,
+      "sla_due": "2026-12-18",
+      "facts": {
+        "demand": "15 units needed by 2026-12-20.",
+        "available": "6 usable units after 0 reserved and 12 held units.",
+        "arrival": "0 inbound units counted before need date. Feed confirmed, ETA unconfirmed.",
+        "gap": "9 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 6,500. Proposed action owner Quality.",
+        "mitigation": "Release a qualified replacement lot. 9 recoverable units and 0 still uncovered.",
+        "qualification": "Release a qualified replacement lot — allowed."
+      },
+      "can_approve": true
+    },
+    {
+      "id": "PO-170",
+      "title": "Recovery quote exceeds buyer authority",
+      "component": "Insulation sleeve",
+      "product": "Line B",
+      "site": "Pune",
+      "supplier": "InsuCore",
+      "need_by": "2026-12-21",
+      "requested": 20,
+      "stock": 12,
+      "reserved": 0,
+      "held": 0,
+      "inbound": 0,
+      "eta": null,
+      "feed": "confirmed",
+      "margin": 29100,
+      "budget": 3000,
+      "note": "The quoted courier cost exceeds the case's delegated limit.",
+      "options": [
+        {
+          "id": "high_cost_courier",
+          "label": "Book dedicated courier",
+          "units": 8,
+          "arrival": "2026-12-20",
+          "cost": 5300,
+          "qualified": true,
+          "owner": "Finance",
+          "eligible": false,
+          "reasons": [
+            "Exceeds approval limit"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "1b3bc156e5243fd2",
+      "days_left": 4,
+      "available": 12,
+      "counted": 0,
+      "gap": 8,
+      "severity": "Watch",
+      "action": "escalate",
+      "label": "Escalate the unmet commitment",
+      "owner": "Planning",
+      "recoverable": 0,
+      "remaining": 8,
+      "cost": 0,
+      "sla_due": "2026-12-18",
+      "facts": {
+        "demand": "20 units needed by 2026-12-21.",
+        "available": "12 usable units after 0 reserved and 0 held units.",
+        "arrival": "0 inbound units counted before need date. Feed confirmed, ETA unconfirmed.",
+        "gap": "8 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 3,000. Proposed action owner Planning.",
+        "mitigation": "Escalate the unmet commitment. 0 recoverable units and 8 still uncovered.",
+        "qualification": "Book dedicated courier — Exceeds approval limit."
+      },
+      "can_approve": false
+    },
+    {
+      "id": "PO-205",
+      "title": "Unconfirmed receipt cannot close the gap",
+      "component": "Blind-mate fitting",
+      "product": "Rack manifold",
+      "site": "Chennai",
+      "supplier": "SealWorks",
+      "need_by": "2026-12-23",
+      "requested": 10,
+      "stock": 6,
+      "reserved": 0,
+      "held": 0,
+      "inbound": 4,
+      "eta": "2026-12-22",
+      "feed": "unconfirmed",
+      "margin": 16000,
+      "budget": 2500,
+      "note": "The date is a supplier estimate awaiting acknowledgement.",
+      "options": [],
+      "as_of": "2026-12-17",
+      "revision": "fe108ae703719112",
+      "days_left": 6,
+      "available": 6,
+      "counted": 0,
+      "gap": 4,
+      "severity": "Watch",
+      "action": "verify_feed",
+      "label": "Confirm the supplier commitment",
+      "owner": "Procurement",
+      "recoverable": 0,
+      "remaining": 4,
+      "cost": 0,
+      "sla_due": "2026-12-18",
+      "facts": {
+        "demand": "10 units needed by 2026-12-23.",
+        "available": "6 usable units after 0 reserved and 0 held units.",
+        "arrival": "0 inbound units counted before need date. Feed unconfirmed, ETA 2026-12-22.",
+        "gap": "4 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 2,500. Proposed action owner Procurement.",
+        "mitigation": "Confirm the supplier commitment. 0 recoverable units and 4 still uncovered.",
+        "qualification": "No qualified alternative in the snapshot."
+      },
+      "can_approve": false
+    },
+    {
+      "id": "PO-176",
+      "title": "Earlier order uses the shared flange stock",
+      "component": "Mounting flange",
+      "product": "Line A",
+      "site": "Pune",
+      "supplier": "FrameLine",
+      "need_by": "2026-12-23",
+      "requested": 14,
+      "stock": 22,
+      "reserved": 14,
+      "held": 0,
+      "inbound": 5,
+      "eta": "2026-12-22",
+      "feed": "confirmed",
+      "margin": 8300,
+      "budget": 1800,
+      "note": "Existing reservations take precedence over this case.",
+      "options": [
+        {
+          "id": "reserved_transfer",
+          "label": "Transfer one unreserved unit",
+          "units": 1,
+          "arrival": "2026-12-22",
+          "cost": 200,
+          "qualified": true,
+          "owner": "Planning",
+          "eligible": true,
+          "reasons": []
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "2ed41a1b1d6619bf",
+      "days_left": 6,
+      "available": 8,
+      "counted": 5,
+      "gap": 1,
+      "severity": "Watch",
+      "action": "reserved_transfer",
+      "label": "Transfer one unreserved unit",
+      "owner": "Planning",
+      "recoverable": 1,
+      "remaining": 0,
+      "cost": 200,
+      "sla_due": "2026-12-18",
+      "facts": {
+        "demand": "14 units needed by 2026-12-23.",
+        "available": "8 usable units after 14 reserved and 0 held units.",
+        "arrival": "5 inbound units counted before need date. Feed confirmed, ETA 2026-12-22.",
+        "gap": "1 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 1,800. Proposed action owner Planning.",
+        "mitigation": "Transfer one unreserved unit. 1 recoverable units and 0 still uncovered.",
+        "qualification": "Transfer one unreserved unit — allowed."
+      },
+      "can_approve": true
+    },
+    {
+      "id": "PO-191",
+      "title": "Two qualified routes meet the commitment",
+      "component": "Heat sink plate",
+      "product": "Power shelf",
+      "site": "Hyderabad",
+      "supplier": "AlloyField",
+      "need_by": "2026-12-24",
+      "requested": 32,
+      "stock": 22,
+      "reserved": 0,
+      "held": 0,
+      "inbound": 10,
+      "eta": "2026-12-26",
+      "feed": "confirmed",
+      "margin": 58000,
+      "budget": 3500,
+      "note": "Both routes cover the gap. Ground transfer costs less and meets the due date.",
+      "options": [
+        {
+          "id": "air_transfer",
+          "label": "Transfer by air",
+          "units": 10,
+          "arrival": "2026-12-21",
+          "cost": 2900,
+          "qualified": true,
+          "owner": "Planning",
+          "eligible": true,
+          "reasons": []
+        },
+        {
+          "id": "ground_transfer",
+          "label": "Transfer by ground",
+          "units": 10,
+          "arrival": "2026-12-23",
+          "cost": 1250,
+          "qualified": true,
+          "owner": "Planning",
+          "eligible": true,
+          "reasons": []
+        }
+      ],
+      "as_of": "2026-12-17",
+      "revision": "f7a2c38eb0006bbe",
+      "days_left": 7,
+      "available": 22,
+      "counted": 0,
+      "gap": 10,
+      "severity": "Watch",
+      "action": "ground_transfer",
+      "label": "Transfer by ground",
+      "owner": "Planning",
+      "recoverable": 10,
+      "remaining": 0,
+      "cost": 1250,
+      "sla_due": "2026-12-18",
+      "facts": {
+        "demand": "32 units needed by 2026-12-24.",
+        "available": "22 usable units after 0 reserved and 0 held units.",
+        "arrival": "0 inbound units counted before need date. Feed confirmed, ETA 2026-12-26.",
+        "gap": "10 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 3,500. Proposed action owner Planning.",
+        "mitigation": "Transfer by ground. 10 recoverable units and 0 still uncovered.",
+        "qualification": "Transfer by air — allowed. Transfer by ground — allowed."
+      },
+      "can_approve": true
+    },
+    {
+      "id": "PO-133",
+      "title": "Receipt is split across two shifts",
+      "component": "HX bracket",
+      "product": "Heat exchanger module",
+      "site": "Hyderabad",
+      "supplier": "FrameLine",
+      "need_by": "2026-12-20",
+      "requested": 24,
+      "stock": 15,
+      "reserved": 3,
+      "held": 0,
+      "inbound": 12,
+      "eta": "2026-12-19",
+      "feed": "confirmed",
+      "margin": 18000,
+      "budget": 3500,
+      "note": "Both expected receipts are on the same validated purchase order.",
+      "options": [],
+      "as_of": "2026-12-17",
+      "revision": "72cd58b9e4c94601",
+      "days_left": 3,
+      "available": 12,
+      "counted": 12,
+      "gap": 0,
+      "severity": "Covered",
+      "action": "monitor",
+      "label": "Monitor the confirmed receipt",
+      "owner": "Planning",
+      "recoverable": 0,
+      "remaining": 0,
+      "cost": 0,
+      "sla_due": "2026-12-18",
+      "facts": {
+        "demand": "24 units needed by 2026-12-20.",
+        "available": "12 usable units after 3 reserved and 0 held units.",
+        "arrival": "12 inbound units counted before need date. Feed confirmed, ETA 2026-12-19.",
+        "gap": "0 units uncovered after available stock and counted receipts.",
+        "policy": "Approval limit INR 3,500. Proposed action owner Planning.",
+        "mitigation": "Monitor the confirmed receipt. 0 recoverable units and 0 still uncovered.",
+        "qualification": "No qualified alternative in the snapshot."
+      },
+      "can_approve": false
+    }
+  ],
+  "digest": {
+    "critical": 4,
+    "uncovered": 95,
+    "pending_recovery": 40,
+    "approved_recovery": 0,
+    "approved_cost": 0,
+    "attention": [
+      {
+        "id": "PO-188",
+        "title": "Past-due build awaits revised schedule",
+        "owner": "Planning",
+        "decision": "Escalate the unmet commitment",
+        "due": "2026-12-17"
+      },
+      {
+        "id": "PO-119",
+        "title": "12 V fan offered for a 24 V mate",
+        "owner": "Procurement",
+        "decision": "Move qualified units from buffer stock",
+        "due": "2026-12-17"
+      },
+      {
+        "id": "PO-141",
+        "title": "Supplier ETA is missing",
+        "owner": "Procurement",
+        "decision": "Confirm the supplier commitment",
+        "due": "2026-12-17"
+      },
+      {
+        "id": "PO-104",
+        "title": "Gasket shortage blocks four builds",
+        "owner": "Quality",
+        "decision": "Release qualified spare kits",
+        "due": "2026-12-17"
+      }
+    ]
+  },
+  "traces": {
+    "PO-188": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "escalate",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_commitment",
+          "returned": [
+            "demand",
+            "gap"
+          ]
+        },
+        {
+          "decision": "escalate",
+          "evidence": "gap"
+        }
+      ],
+      "evidence": [
+        "gap",
+        "demand",
+        "mitigation"
+      ],
+      "elapsed_ms": 2272
+    },
+    "PO-119": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "approved_expedite",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_constraints",
+          "returned": [
+            "qualification",
+            "policy"
+          ]
+        },
+        {
+          "decision": "approved_expedite",
+          "evidence": "policy"
+        }
+      ],
+      "evidence": [
+        "policy",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2079
+    },
+    "PO-141": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "verify_feed",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_receipts",
+          "returned": [
+            "available",
+            "arrival"
+          ]
+        },
+        {
+          "decision": "verify_feed",
+          "evidence": "arrival"
+        }
+      ],
+      "evidence": [
+        "arrival",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 1919
+    },
+    "PO-104": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "qualified_spares",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_receipts",
+          "returned": [
+            "available",
+            "arrival"
+          ]
+        },
+        {
+          "decision": "qualified_spares",
+          "evidence": "available"
+        }
+      ],
+      "evidence": [
+        "available",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2031
+    },
+    "PO-162": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "qualified_replacement",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_receipts",
+          "returned": [
+            "available",
+            "arrival"
+          ]
+        },
+        {
+          "decision": "qualified_replacement",
+          "evidence": "available"
+        }
+      ],
+      "evidence": [
+        "available",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2033
+    },
+    "PO-170": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "escalate",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_constraints",
+          "returned": [
+            "qualification",
+            "policy"
+          ]
+        },
+        {
+          "decision": "escalate",
+          "evidence": "policy"
+        }
+      ],
+      "evidence": [
+        "policy",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2006
+    },
+    "PO-205": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "verify_feed",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_receipts",
+          "returned": [
+            "available",
+            "arrival"
+          ]
+        },
+        {
+          "decision": "verify_feed",
+          "evidence": "arrival"
+        }
+      ],
+      "evidence": [
+        "arrival",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2354
+    },
+    "PO-176": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "reserved_transfer",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_receipts",
+          "returned": [
+            "available",
+            "arrival"
+          ]
+        },
+        {
+          "decision": "reserved_transfer",
+          "evidence": "available"
+        }
+      ],
+      "evidence": [
+        "available",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2052
+    },
+    "PO-191": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "ground_transfer",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_constraints",
+          "returned": [
+            "qualification",
+            "policy"
+          ]
+        },
+        {
+          "decision": "ground_transfer",
+          "evidence": "policy"
+        }
+      ],
+      "evidence": [
+        "policy",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2000
+    },
+    "PO-133": {
+      "source": "ollama",
+      "model": "qwen3:4b",
+      "decision": "monitor",
+      "status": "accepted",
+      "trace": [
+        {
+          "tool": "inspect_receipts",
+          "returned": [
+            "available",
+            "arrival"
+          ]
+        },
+        {
+          "decision": "monitor",
+          "evidence": "available"
+        }
+      ],
+      "evidence": [
+        "available",
+        "demand",
+        "gap",
+        "mitigation"
+      ],
+      "elapsed_ms": 2116
+    }
+  },
+  "mode": "replay",
+  "evaluation": {
+    "planning_gold_matches": 10,
+    "planning_gold_total": 10,
+    "model_status": {
+      "accepted": 10
+    },
+    "relevant_tool_routes": 10,
+    "tool_route_total": 10,
+    "median_ms": 2042
+  }
+}
