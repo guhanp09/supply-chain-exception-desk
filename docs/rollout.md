@@ -2,7 +2,9 @@
 
 ## Decision for the program sponsor
 
-Proceed with a read-only shadow pilot. Start with one site and one purchase-order feed. Keep orders and supplier commitments in the system of record. A planner or buyer reviews the exception queue daily and records the decision in the existing workflow.
+**Hold rollout.** The first audit found four of five critical orders. Supply Operations must reconcile PO-216 and rerun all five checks before asking the sponsor for approval. [Audit evidence](https://guhanp09.github.io/supply-chain-exception-desk/pilot-readout.html) · [Compare two recovery scenarios](https://guhanp09.github.io/supply-chain-exception-desk/handoff.html)
+
+If the checks pass and the sponsor approves, start a read-only shadow pilot with one site and one purchase-order feed. Keep orders and supplier commitments in the system of record. A planner or buyer reviews the exception queue daily and records the decision in the existing workflow.
 
 In the gasket case, Quality can approve recovery of 12 kits while Planning revises the build sequence for the 22-kit residual. Procurement verifies late commitments. The executive brief should continue to show the residual shortage after approval because receipt is unconfirmed.
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release decision · Supply Chain Exception Desk</title>
+<link href="handoff.css" rel="stylesheet"><script src="handoff.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="./#PO-104">Supply Chain Exception Desk</a>
+  <span>Supply operations &nbsp; / &nbsp; 17 Dec 2026</span>
+</header>
+<main>
+  <p class="kicker">Pilot decision &nbsp; / &nbsp; Synthetic orders</p>
+  <h1>Can we trust the shortage queue?</h1>
+  <p class="intro">The first feed omits a critical shortage of six units. Compare three versions of the same feed to see when a sponsor can authorise a read-only pilot.</p>
+  <nav aria-label="Choose the order feed">
+    <button data-key="missing" aria-pressed="true"><span>01</span> Missing order</button>
+    <button data-key="incorrect" aria-pressed="false"><span>02</span> Wrong quantity</button>
+    <button data-key="reconciled" aria-pressed="false"><span>03</span> Corrected feed</button>
+  </nav>
+  <div id="status" role="status">Loading the saved audit results…</div>
+  <section id="result" hidden aria-label="Release decision">
+    <article>
+      <p class="kicker" id="gate-count"></p>
+      <h2 id="decision"></h2>
+      <p id="cause"></p>
+      <p id="action"></p>
+      <dl><div><dt>Action owner</dt><dd id="owner"></dd></div><div><dt>Due by</dt><dd id="due"></dd></div></dl>
+    </article>
+    <aside>
+      <h3>Release checks</h3>
+      <div id="checks"></div>
+      <p class="note">All five checks must pass. The sponsor retains the release decision. Order changes remain disabled.</p>
+    </aside>
+  </section>
+  <footer>
+    <p><strong>How this works</strong> &nbsp; These are saved responses from a Python function tested with Google’s Functions Framework. The first feed is the original simulation. The other two test recovery. No live orders or cloud deployment.</p>
+    <div><a href="handoff.json">Requests and responses</a><a href="pilot-readout.html">Initial audit</a><a href="https://github.com/guhanp09/supply-chain-exception-desk/tree/main/cloud_review">Code and tests</a></div>
+  </footer>
+</main>
+</body></html>

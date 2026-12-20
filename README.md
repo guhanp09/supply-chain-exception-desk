@@ -8,6 +8,10 @@ An AngularJS and Python application that reviews material shortages against buil
 
 ## Review the rollout decision
 
+**[Compare three release decisions](https://guhanp09.github.io/supply-chain-exception-desk/handoff.html)** · [Cloud Run function and tests](cloud_review/README.md)
+
+A critical order disappears from the queue. Restoring it with the wrong quantity brings coverage back to 100% while leaving two units unaccounted for. Compare the resulting decisions and see who needs to act. The interactive briefing uses saved responses from the Python Functions Framework.
+
 The [pilot decision brief](https://guhanp09.github.io/supply-chain-exception-desk/pilot-readout.html) reconciles the queue against an independently authored synthetic audit register. It captured all ten available rows and surfaced one missing critical case in the 11-case register. The release decision is **hold** because critical coverage is four of five. The brief names the upstream owner and recheck date, alongside five real policy checks executed on an isolated review ledger.
 
 The same scorecard is available from the read-only container at **GET /api/pilot-readout**. [Pilot audit fixture](data/pilot-audit.json) · [Scope and acceptance gates](docs/rollout.md)

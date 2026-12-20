@@ -31,6 +31,12 @@ jobs:
       - run: python -m scripts.evaluate --output /tmp/verified-replay.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: python -m scripts.build_site
+      - name: Check the Cloud Run function and export the decision walkthrough
+        run: |
+          python -m pip install -r cloud_review/requirements.txt
+          python -m unittest cloud_review.test_review -v
+          python -m cloud_review.replay
+          node --check cloud_review/handoff.js
       - name: Verify packaged read-only service
         run: |
           docker build --tag exception-desk:ci .
